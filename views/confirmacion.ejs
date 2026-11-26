@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Confirmación - Rifa</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">Rifas</div>
+    <div class="nav-right"><a class="btn" href="/">Inicio</a></div>
+  </nav>
+
+  <main class="container">
+    <div class="ticket-big">
+      <h2>TU NÚMERO</h2>
+      <div class="numero"><%= p.numero %></div>
+      <div class="meta">Nombre: <%= p.nombre %></div>
+      <div class="meta">Contacto: <%= p.contacto %></div>
+      <div class="meta">Monto: <%= p.monto %></div>
+      <div class="actions">
+        <a class="btn" href="/ticket/<%= p.id %>/pdf">Descargar PDF</a>
+        <a class="btn" href="/">Volver al inicio</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

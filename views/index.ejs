@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rifas - Inicio</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">Rifas</div>
+    <div class="nav-right"><a class="btn" href="/participar">Participar</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Gran Rifa de Premios</h1>
+      <p>Participa y gana fantásticos premios. Sigue las reglas y regístrate.</p>
+      <a class="btn big" href="/participar">Participar</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Cómo participar</h2>
+      <p>Introduce tus datos y el valor de tu compra. Según el monto tendrás más cifras en tu número de rifa.</p>
+      <div class="ranges">
+        <% ranges.forEach(function(r){ %>
+          <div class="range-card">
+            <strong><%= r.label %></strong>
+            <div><%= r.min %> - <%= r.max === Infinity ? '...' : r.max %></div>
+            <div><%= r.digits %> cifras</div>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <section>
+      <h2>Premios destacados</h2>
+      <ul class="prizes">
+        <li>Primer premio: Televisor 55"</li>
+        <li>Segundo premio: Smartphone</li>
+        <li>Tercer premio: Vale de compra</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© <%= new Date().getFullYear() %> Rifas</div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

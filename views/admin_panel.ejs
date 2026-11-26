@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin - Panel</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    async function realizarSorteo(){
+      if(!confirm('¿Está seguro de realizar el sorteo?')) return;
+      const res = await fetch('/admin/sorteo', { method: 'POST' });
+      const j = await res.json();
+      if(j.winner){
+        alert('GANADOR: ' + j.winner.numero + ' - ' + j.winner.nombre);
+      } else alert('No hubo ganador');
+    }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">Admin Rifas</div>
+    <div class="nav-right"><a class="btn" href="/">Ver sitio</a></div>
+  </nav>
+
+  <main class="container">
+    <h1>Participantes</h1>
+    <div class="admin-actions">
+      <button class="btn" onclick="realizarSorteo()">Realizar sorteo</button>
+      <a class="btn" href="/admin/export/csv">Exportar CSV</a>
+    </div>
+
+    <table class="table">
+      <thead><tr><th>ID</th><th>Nombre</th><th>Contacto</th><th>Monto</th><th>Número</th><th>Fecha</th></tr></thead>
+      <tbody>
+        <% for(let i=0;i<list.length;i++){ const p = list[i]; %>
+          <tr>
+            <td><%= p.id %></td>
+            <td><%= p.nombre %></td>
+            <td><%= p.contacto %></td>
+            <td><%= p.monto %></td>
+            <td><%= p.numero %></td>
+            <td><%= p.created_at %></td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

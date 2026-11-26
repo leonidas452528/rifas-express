@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Participar - Rifa</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">Rifas</div>
+    <div class="nav-right"><a class="btn" href="/">Inicio</a></div>
+  </nav>
+
+  <main class="container">
+    <h1>Formulario de participación</h1>
+    <form id="form-participar">
+      <label>Nombre completo
+        <input name="nombre" type="text" required />
+      </label>
+
+      <label>Correo electrónico
+        <input name="email" type="email" required />
+      </label>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Participar - Rifa</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">Rifas</div>
+    <div class="nav-right"><a class="btn" href="/">Inicio</a></div>
+  </nav>
+
+  <main class="container">
+    <h1>Formulario de participación</h1>
+    <form id="form-participar">
+      <label>Nombre completo
+        <input name="nombre" type="text" required />
+      </label>
+
+      <label>Correo electrónico
+        <input name="email" type="email" required />
+      </label>
+
+      <label>Teléfono
+        <input name="contacto" type="text" pattern="[0-9]+" required />
+      </label>
+
+      <label>Monto de la compra
+        <input name="monto" id="monto" type="number" min="1" required />
+      </label>
+
+      <div id="info-cifras" class="info">Ingrese monto para ver cuántas cifras le corresponden.</div>
+
+      <button class="btn" type="submit">Enviar</button>
+    </form>
+
+    <div id="result" class="ticket-preview" style="display:none"></div>
+  </main>
+
+  <!-- Server-side data: embed JSON in single quotes to avoid quote collision -->
+  <div id="server-data" style="display:none" data-ranges='<%- JSON.stringify(ranges) %>'></div>
+
+  <script>
+    (function(){
+      try{
+        var raw = document.getElementById('server-data').getAttribute('data-ranges') || '[]';
+        window.ranges = JSON.parse(raw);
+      } catch(e) {
+        window.ranges = [];
+        console.error('Error parsing ranges from server-data', e);
+      }
+    })();
+  </script>
+
+  <script src="/js/participar.js"></script>
+</body>
+</html>
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+
+      <div id="result" class="ticket-preview" style="display:none"></div>
+    </main>
+
+    <!-- embed server data: JSON inside a single-quoted attribute to avoid quote conflicts -->
+    <div id="server-data" style="display:none" data-ranges='<%- JSON.stringify(ranges) %>'></div>
+
+    <script>
+      (function(){
+        try{
+          var raw = document.getElementById('server-data').getAttribute('data-ranges') || '[]';
+          window.ranges = JSON.parse(raw);
+        }catch(e){
+          window.ranges = [];
+          console.error('Error parsing ranges from server-data', e);
+        }
+      })();
+    </script>
+
+    <script src="/js/participar.js"></script>
+  </body>
+  </html>
+</html>
